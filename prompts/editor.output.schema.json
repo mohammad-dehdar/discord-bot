@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "articles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "article_id": {"type":"string"},
+          "should_publish": {"type":"boolean"},
+          "title_fa": {"type":"string"},
+          "summary_fa": {"type":"string"},
+          "key_points": {"type":"array","items":{"type":"string"}},
+          "why_it_matters_fa": {"type":"string"},
+          "category": {"type":"string","enum":["AI_MODELS","FREE_AI","DEV_TOOLS","PROGRAMMING","OPEN_SOURCE","AI_TOOLS","AI_RESEARCH","CYBER_SECURITY","TECHNOLOGY","STARTUP","OTHER"]},
+          "importance_score": {"type":"integer"},
+          "reject_reason": {"type":"string"}
+        },
+        "required": ["article_id","should_publish","title_fa","summary_fa","key_points","why_it_matters_fa","category","importance_score","reject_reason"]
+      }
+    }
+  },
+  "required": ["articles"]
+}

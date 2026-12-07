@@ -1,0 +1,6 @@
+node_modules
+.npm-cache
+.env*
+.n8n-local
+.git
+graphify-out

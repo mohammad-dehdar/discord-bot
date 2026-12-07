@@ -1,0 +1,62 @@
+name: rond-bazzar-news
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rond_news
+      POSTGRES_DB: rond_news
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - news_db:/var/lib/postgresql/data
+      - ../storage/001-news.sql:/docker-entrypoint-initdb.d/001-news.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U rond_news -d rond_news']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  n8n:
+    image: n8nio/n8n:2.27.4
+    restart: unless-stopped
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set N8N_ENCRYPTION_KEY in .env}
+      GENERIC_TIMEZONE: ${NEWS_TIMEZONE:-Asia/Tehran}
+      TZ: ${NEWS_TIMEZONE:-Asia/Tehran}
+      N8N_RUNNERS_MODE: external
+      N8N_RUNNERS_BROKER_LISTEN_ADDRESS: 0.0.0.0
+      N8N_RUNNERS_AUTH_TOKEN: ${N8N_RUNNERS_AUTH_TOKEN:?Set N8N_RUNNERS_AUTH_TOKEN in .env}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: 'true'
+      N8N_DIAGNOSTICS_ENABLED: 'false'
+      EXECUTIONS_DATA_PRUNE: 'true'
+      EXECUTIONS_DATA_MAX_AGE: '720'
+    ports:
+      - '127.0.0.1:5678:5678'
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  runner:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.runner
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      n8n:
+        condition: service_started
+    env_file: ../.env
+    environment:
+      N8N_RUNNERS_AUTH_TOKEN: ${N8N_RUNNERS_AUTH_TOKEN:?Set N8N_RUNNERS_AUTH_TOKEN in .env}
+      N8N_RUNNERS_TASK_BROKER_URI: http://n8n:5679
+      N8N_RUNNERS_TASK_TIMEOUT: '600'
+      N8N_RUNNERS_MAX_CONCURRENCY: '1'
+      NEWS_CONFIG_DIR: /etc/rond-news
+      N8N_ENCRYPTION_KEY: ''
+      POSTGRES_PASSWORD: ''
+    volumes:
+      - ../config:/etc/rond-news:ro
+
+volumes:
+  n8n_data:
+  news_db:

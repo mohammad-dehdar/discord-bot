@@ -1,0 +1,23 @@
+{
+  "groups": [{
+    "primary": {
+      "id": "fixture-sdk",
+      "sourceName": "Fixture",
+      "sourceType": "official",
+      "canonicalUrl": "https://example.com/sdk-fixture",
+      "publishedAt": "2026-12-03T03:00:00.000Z"
+    },
+    "aliases": []
+  }],
+  "model": {"articles":[{
+    "article_id":"fixture-sdk",
+    "should_publish":true,
+    "title_fa":"نمونهٔ آزمایشی معرفی یک SDK",
+    "summary_fa":"این متن دادهٔ آزمایشی برای بررسی قالب فارسی است. در سناریوی نمونه، یک تیم نرم‌افزاری SDK تازه‌ای برای سازگاری بهتر با TypeScript معرفی کرده است.",
+    "key_points":["در دادهٔ نمونه از TypeScript پشتیبانی شده است."],
+    "why_it_matters_fa":"این نمونه نمایش نام ابزار و اثر آن را در گزارش فارسی بررسی می‌کند.",
+    "category":"DEV_TOOLS",
+    "importance_score":8,
+    "reject_reason":""
+  }]}
+}

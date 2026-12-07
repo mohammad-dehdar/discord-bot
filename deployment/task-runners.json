@@ -1,0 +1,22 @@
+{
+  "task-runners": [{
+    "runner-type": "javascript",
+    "workdir": "/home/runner",
+    "command": "/usr/local/bin/node",
+    "args": ["--disallow-code-generation-from-strings", "--disable-proto=delete", "/opt/runners/task-runner-javascript/dist/start.js"],
+    "health-check-server-port": "5681",
+    "allowed-env": [
+      "PATH", "HOME", "NODE_PATH", "GENERIC_TIMEZONE", "N8N_RUNNERS_TASK_TIMEOUT", "N8N_RUNNERS_MAX_CONCURRENCY",
+      "NEWS_CONFIG_DIR", "NEWS_TIMEZONE", "NEWS_SCHEDULE_TIMES", "NEWS_LOOKBACK_HOURS", "NEWS_MAX_CANDIDATES_PER_RUN",
+      "NEWS_MAX_ARTICLES_PER_RUN", "NEWS_MIN_IMPORTANCE_SCORE", "NEWS_MAX_KEY_POINTS", "NEWS_DEDUP_RETENTION_DAYS",
+      "NEWS_REQUEST_TIMEOUT_SECONDS", "NEWS_MAX_ATTEMPTS", "NEWS_DRY_RUN", "NEWS_DATABASE_URL", "GEMINI_MODEL",
+      "GEMINI_FREE_TIER_VERIFIED", "GEMINI_MAX_REQUESTS_PER_DAY", "GEMINI_API_KEY", "DISCORD_WEBHOOK_URL",
+      "DISCORD_GUILD_ID", "DISCORD_NEWS_CHANNEL_ID"
+    ],
+    "env-overrides": {
+      "NODE_FUNCTION_ALLOW_BUILTIN": "",
+      "NODE_FUNCTION_ALLOW_EXTERNAL": "@rond-bazzar/news",
+      "N8N_RUNNERS_HEALTH_CHECK_SERVER_HOST": "0.0.0.0"
+    }
+  }]
+}

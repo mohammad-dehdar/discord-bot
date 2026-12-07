@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+.vercel/
+.vercel-tools/
+.vercel-state/
+.env
+.env.*
+!.env.example
+.n8n-local/
+*.log

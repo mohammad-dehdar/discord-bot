@@ -1,0 +1,122 @@
+{
+  "id": "rondNewsWorkflow",
+  "name": "Rond-Bazzar | Persian Tech News",
+  "active": false,
+  "settings": {
+    "timezone": "Asia/Tehran",
+    "executionOrder": "v1",
+    "executionTimeout": 660,
+    "saveManualExecutions": true
+  },
+  "nodes": [
+    {
+      "name": "Manual fixture trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "id": "64e3aebb-00cb-4103-ad41-c24818e37adb",
+      "position": [
+        0,
+        230
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Preview Persian Discord payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "f0e3c801-c427-4113-9efa-b8aaf7950070",
+      "position": [
+        270,
+        230
+      ],
+      "parameters": {
+        "jsCode": "const { previewFixture } = require('@rond-bazzar/news');\nreturn [{ json: previewFixture() }];"
+      }
+    },
+    {
+      "name": "Scheduled news slots",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "id": "7fdbc415-b7f0-440c-9bf8-fcb43a37ab32",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 2 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 0 5 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 0 8 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 0 11 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 0 14 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 0 17 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 0 20 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 0 23 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Prepare and publish digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "31973416-a771-43ab-b488-db94a953b5ef",
+      "position": [
+        270,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const { previewFixture, runScheduled } = require('@rond-bazzar/news');\nif ($execution.mode !== 'production') return [{ json: previewFixture() }];\nconst timestamp = $input.first().json.timestamp;\nconst schedule = {\"timezone\":\"Asia/Tehran\",\"times\":[\"02:00\",\"05:00\",\"08:00\",\"11:00\",\"14:00\",\"17:00\",\"20:00\",\"23:00\"]};\nreturn [{ json: await runScheduled(timestamp, schedule) }];"
+      }
+    }
+  ],
+  "connections": {
+    "Scheduled news slots": {
+      "main": [
+        [
+          {
+            "node": "Prepare and publish digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Preview Persian Discord payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

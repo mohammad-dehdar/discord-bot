@@ -1,0 +1,14 @@
+[
+  {"id":"mit-tech-review","name":"MIT Technology Review","feed_url":"https://www.technologyreview.com/feed/","domains":["www.technologyreview.com","technologyreview.com"],"source_type":"independent_media","priority":4,"enabled":true,"publisher_id":"mit-tech-review"},
+  {"id":"ars","name":"Ars Technica","feed_url":"https://feeds.arstechnica.com/arstechnica/index","domains":["feeds.arstechnica.com","arstechnica.com","www.arstechnica.com"],"source_type":"independent_media","priority":5,"enabled":true,"publisher_id":"ars"},
+  {"id":"techcrunch-ai","name":"TechCrunch","feed_url":"https://techcrunch.com/feed/","domains":["techcrunch.com","www.techcrunch.com"],"source_type":"independent_media","priority":4,"enabled":false,"publisher_id":"techcrunch-ai"},
+  {"id":"verge","name":"The Verge","feed_url":"https://www.theverge.com/rss/index.xml","domains":["www.theverge.com","theverge.com"],"source_type":"independent_media","priority":3,"enabled":true,"publisher_id":"verge"},
+  {"id":"wired","name":"WIRED","feed_url":"https://www.wired.com/feed/tag/ai/latest/rss","domains":["www.wired.com","wired.com"],"source_type":"independent_media","priority":4,"enabled":true,"publisher_id":"wired"},
+  {"id":"venturebeat","name":"VentureBeat","feed_url":"https://venturebeat.com/category/ai/feed/","domains":["venturebeat.com"],"source_type":"independent_media","priority":4,"enabled":false,"publisher_id":"venturebeat"},
+  {"id":"the-information","name":"The Information","feed_url":"https://www.theinformation.com/feed","domains":["www.theinformation.com","theinformation.com"],"source_type":"independent_media","priority":4,"enabled":true,"publisher_id":"the-information"},
+  {"id":"tldr-ai","name":"TLDR AI","feed_url":"https://tldr.tech/api/rss/ai","domains":["tldr.tech"],"source_type":"independent_media","priority":4,"enabled":true,"publisher_id":"tldr-ai","image_policy":"feed"},
+  {"id":"the-batch","name":"The Batch","feed_url":"https://www.deeplearning.ai/the-batch/feed/","domains":["www.deeplearning.ai","deeplearning.ai"],"source_type":"independent_media","priority":4,"enabled":false,"publisher_id":"the-batch"},
+  {"id":"openai","name":"OpenAI","feed_url":"https://openai.com/news/rss.xml","domains":["openai.com","www.openai.com"],"source_type":"official","priority":5,"enabled":true,"publisher_id":"openai","image_policy":"article","image_domains":["images.ctfassets.net","cdn.openai.com"]},
+  {"id":"deepmind","name":"Google DeepMind","feed_url":"https://deepmind.google/blog/rss.xml","domains":["deepmind.google","www.deepmind.google"],"source_type":"official","priority":5,"enabled":true,"publisher_id":"deepmind","image_policy":"feed"},
+  {"id":"anthropic-research","name":"Anthropic Research","feed_url":"https://www.anthropic.com/research/rss.xml","domains":["www.anthropic.com","anthropic.com"],"source_type":"official","priority":4,"enabled":false,"publisher_id":"anthropic-research"}
+]

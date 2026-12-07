@@ -1,0 +1,10 @@
+.env*
+.git
+.n8n-local
+.npm-cache
+.vercel
+.vercel-tools
+.vercel-state
+node_modules
+graphify-out
+*.log
